@@ -2,6 +2,7 @@ node_modules/
 dist/
 .scp/
 .env
+.DS_Store
 Makefile*.mta
 mta_archives
 mta-*
