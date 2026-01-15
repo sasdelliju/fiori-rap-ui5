@@ -1,0 +1,87 @@
+<mvc:View controllerName="airline.project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:table="sap.ui.table"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">
+
+    <Page id="page" title="{i18n>title}">
+    <Button text="Refresh" press=".onRefresh"></Button>
+        <content>
+
+        <table:Table
+            id="tblConnections"
+            rows="{/ZC_ACONNECTION_FA}"
+            selectionMode="Single" 
+            enableSelectAll="false"
+            rowSelectionChange=".onSelect">
+
+            <table:columns>
+
+                <table:Column>
+                    <Label text="Carrier" />
+                    <table:template>
+                        <Text text="{CarrierID}" />
+                    </table:template>
+                </table:Column>
+
+                <table:Column>
+                    <Label text="Connection" />
+                    <table:template>
+                        <Text text="{ConnectionID}" />
+                    </table:template>
+                </table:Column>
+
+                <table:Column>
+                    <Label text="From" />
+                    <table:template>
+                        <Text text="{CityFrom}" />
+                    </table:template>
+                </table:Column>
+
+                <table:Column>
+                    <Label text="To" />
+                    <table:template>
+                        <Text text="{CityTo}" />
+                    </table:template>
+                </table:Column>
+
+            </table:columns>
+
+        </table:Table>
+
+     <!-- FORMULÁRIO DE EDIÇÃO -->
+     <Dialog id="dlgEdit"
+             title="Editar Connections">
+
+            <form:SimpleForm
+                editable="true">
+
+                <Label text="Carrier" />
+                <Input value="{CarrierID}" />
+
+                <Label text="Connection" />
+                <Input value="{ConnectionID}" />
+
+                <Label text="City From" />
+                <Input value="{CityFrom}" />
+
+                <Label text="City To" />
+                <Input value="{CityTo}" />
+
+            </form:SimpleForm>       
+
+   <beginButton>
+        <Button text="Salvar" press=".onSave"/>
+    </beginButton>
+
+    <endButton>
+        <Button text="Cancelar" press=".onCancel"/>
+    </endButton>                
+
+        </Dialog>
+        
+        </content>
+
+    <Button text="Editar" type="Emphasized" press=".onEdit"></Button>    
+    </Page>
+</mvc:View>

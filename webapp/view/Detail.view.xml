@@ -1,0 +1,59 @@
+<mvc:View
+    controllerName="airline.project1.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">    
+
+    <Page
+        title="Detalhes da Connection"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <ObjectHeader
+                title="{CarrierID}"
+                number="{ConnectionID}">
+
+                <attributes>
+                    <ObjectAttribute title="From" text="{CityFrom}" />
+                    <ObjectAttribute title="To" text="{CityTo}" />
+                </attributes>
+
+            </ObjectHeader>
+
+     <!-- FORMULÁRIO DE EDIÇÃO -->
+     <Dialog id="dlgEdit"
+             title="Editar Connections">
+
+            <form:SimpleForm
+                editable="true">
+
+                <Label text="Carrier" />
+                <Input value="{CarrierID}" />
+
+                <Label text="Connection" />
+                <Input value="{ConnectionID}" />
+
+                <Label text="City From" />
+                <Input value="{CityFrom}" />
+
+                <Label text="City To" />
+                <Input value="{CityTo}" />
+
+            </form:SimpleForm>       
+
+                <beginButton>
+                    <Button text="Salvar" press=".onSave"/>
+                </beginButton>
+
+                <endButton>
+                    <Button text="Cancelar" press=".onCancel"/>
+                </endButton>                
+
+        </Dialog>            
+        </content>
+
+    <Button text="Editar" type="Emphasized" press=".onEdit"></Button>            
+
+    </Page>
+</mvc:View>
